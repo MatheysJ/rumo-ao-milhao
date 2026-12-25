@@ -11,13 +11,14 @@ const focusRing = css`
 
 // O respiro nas bordas protege o conteúdo nas TVs que cortam a imagem (overscan).
 export const Screen = styled.main`
+  position: relative;
   min-height: 100vh;
-  padding: 3.2rem 5.5rem;
+  padding: 4.4rem 5.5rem 2.4rem;
   display: flex;
   flex-direction: column;
 
   @media (max-aspect-ratio: 1/1) {
-    padding: 2rem 1.6rem;
+    padding: 3rem 1.6rem 2rem;
   }
 `;
 
@@ -29,7 +30,7 @@ export const Header = styled.header`
 
 export const Title = styled.h1`
   font-size: 2rem;
-  color: #ff9d6c;
+  color: #ffc857;
 `;
 
 export const Prize = styled.p`
@@ -52,7 +53,7 @@ export const Step = styled.span<{ $done: boolean; $current: boolean }>`
   flex: 1;
   height: 0.6rem;
   margin-right: 0.3rem;
-  background: ${({ $done, $current }) => ($done ? '#ff9d6c' : $current ? '#fff6ea' : '#45315f')};
+  background: ${({ $done, $current }) => ($done ? '#ffc857' : $current ? '#fff6ea' : '#2c4a5e')};
 
   &:last-child {
     margin-right: 0;
@@ -69,7 +70,7 @@ export const QuestionArea = styled.section`
 
 export const Counter = styled.p`
   font-size: 1.6rem;
-  color: #cbb9de;
+  color: #a9c6d6;
 `;
 
 export const QuestionText = styled.h2`
@@ -95,11 +96,11 @@ export const Options = styled.div`
 
 const optionColors = {
   idle: css`
-    background: #3b2754;
+    background: #1d3d52;
   `,
   dimmed: css`
-    background: #2a1b40;
-    color: #a493b8;
+    background: #142c3c;
+    color: #8aa5b5;
   `,
   correct: css`
     background: #14803c;
@@ -126,7 +127,7 @@ export const Letter = styled.span`
   width: 3.6rem;
   flex-shrink: 0;
   font-weight: bold;
-  color: #ffb892;
+  color: #ffd98a;
 
   ${OptionButton}[data-marked='true'] & {
     color: inherit;
@@ -147,8 +148,8 @@ export const PrimaryButton = styled.button`
   padding: 1.2rem 3rem;
   border: 0;
   border-radius: 1rem;
-  background: #ff9d6c;
-  color: #1d1230;
+  background: #ffc857;
+  color: #0d1f2d;
   font-size: 2rem;
   font-weight: bold;
   ${focusRing}
@@ -167,7 +168,7 @@ export const Victory = styled.section`
     margin: 1rem 0;
     font-size: 8rem;
     line-height: 1.1;
-    color: #ff9d6c;
+    color: #ffc857;
   }
 
   ${PrimaryButton} {

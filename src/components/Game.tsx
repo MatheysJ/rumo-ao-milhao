@@ -93,7 +93,7 @@ export default function Game() {
         <S.Victory>
           <h1>Você chegou lá!</h1>
           <strong>{formatMoney(earned)}</strong>
-          <p>Todas as {questions.length} respostas certas.</p>
+          <p>Todas as {questions.length} respostas certas. Feliz Natal!</p>
           <S.PrimaryButton ref={restartRef} type="button" onClick={restart}>
             Jogar de novo
           </S.PrimaryButton>

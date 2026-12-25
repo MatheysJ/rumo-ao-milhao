@@ -11,7 +11,7 @@ const GlobalStyle = createGlobalStyle`
   @media (max-aspect-ratio: 1/1) { html { font-size: 12px; } }
 
   body {
-    background: #1d1230;
+    background: #0d1f2d;
     color: #fff6ea;
     font-family: 'Trebuchet MS', 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
   }
