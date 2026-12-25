@@ -15,7 +15,7 @@ Abra http://localhost:3000. Joga com as setas e OK do controle remoto, com mouse
 
 - Perguntas e prêmios: `src/data/questions.ts`
 - Sons (sintetizados): `src/lib/sounds.ts`
-- Tema de Natal: `src/components/ChristmasScene.tsx`
+- Temas: cenários em `src/components/ChristmasScene.tsx` e `src/components/BeachScene.tsx`, cores em `src/lib/themes.ts`
 - Tempo até a próxima pergunta: `NEXT_QUESTION_DELAY` em `src/components/Game.tsx`
 
 ## Publicar na Vercel
