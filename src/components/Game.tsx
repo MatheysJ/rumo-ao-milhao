@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { questions } from '@/data/questions';
+import type { ThemeName } from '@/lib/themes';
 import { playError, playSuccess, playVictory } from '@/lib/sounds';
 import * as S from './Game.styles';
+import ThemeToggle from './ThemeToggle';
 
 const NEXT_QUESTION_DELAY = 1800;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -12,11 +14,14 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const formatMoney = (value: number) =>
   `R$ ${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
-export default function Game() {
+type Props = { theme: ThemeName; onToggleTheme: () => void };
+
+export default function Game({ theme, onToggleTheme }: Props) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const restartRef = useRef<HTMLButtonElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const finished = index === questions.length;
   const question = finished ? null : questions[index];
@@ -58,8 +63,21 @@ export default function Game() {
       event.preventDefault();
       return;
     }
-    if (!event.key.startsWith('Arrow') || !question || isWrong) return;
+    if (!event.key.startsWith('Arrow')) return;
     event.preventDefault();
+
+    const canRestart = finished || isWrong;
+    if (document.activeElement === toggleRef.current) {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        (canRestart ? restartRef.current : optionRefs.current[3])?.focus();
+      }
+      return;
+    }
+    if (canRestart) {
+      const goToToggle = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+      (goToToggle ? toggleRef : restartRef).current?.focus();
+      return;
+    }
 
     const current = optionRefs.current.findIndex((el) => el === document.activeElement);
     if (current === -1) {
@@ -68,6 +86,10 @@ export default function Game() {
     }
 
     const singleColumn = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+    if (event.key === 'ArrowDown' && current >= (singleColumn ? 3 : 2)) {
+      toggleRef.current?.focus();
+      return;
+    }
     let next = current;
     if (singleColumn) {
       if (event.key === 'ArrowUp') next = Math.max(0, current - 1);
@@ -87,6 +109,8 @@ export default function Game() {
     return option === picked ? 'wrong' : 'dimmed';
   }
 
+  const themeToggle = <ThemeToggle ref={toggleRef} theme={theme} onToggle={onToggleTheme} />;
+
   if (!question) {
     return (
       <S.Screen onKeyDown={handleKeyDown}>
@@ -98,6 +122,7 @@ export default function Game() {
             Jogar de novo
           </S.PrimaryButton>
         </S.Victory>
+        {themeToggle}
       </S.Screen>
     );
   }
@@ -161,6 +186,7 @@ export default function Game() {
           </S.PrimaryButton>
         )}
       </S.Footer>
+      {themeToggle}
     </S.Screen>
   );
 }

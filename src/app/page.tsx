@@ -1,11 +1,5 @@
-import ChristmasScene from '@/components/ChristmasScene';
-import Game from '@/components/Game';
+import Stage from '@/components/Stage';
 
 export default function Home() {
-  return (
-    <>
-      <ChristmasScene />
-      <Game />
-    </>
-  );
+  return <Stage />;
 }

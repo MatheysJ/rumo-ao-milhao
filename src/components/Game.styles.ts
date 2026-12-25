@@ -4,7 +4,7 @@ export type OptionStatus = 'idle' | 'correct' | 'wrong' | 'dimmed';
 
 const focusRing = css`
   &:focus {
-    outline: 0.35rem solid #fff6ea;
+    outline: 0.35rem solid var(--text);
     outline-offset: 0.3rem;
   }
 `;
@@ -30,7 +30,7 @@ export const Header = styled.header`
 
 export const Title = styled.h1`
   font-size: 2rem;
-  color: #ffc857;
+  color: var(--accent);
 `;
 
 export const Prize = styled.p`
@@ -53,7 +53,7 @@ export const Step = styled.span<{ $done: boolean; $current: boolean }>`
   flex: 1;
   height: 0.6rem;
   margin-right: 0.3rem;
-  background: ${({ $done, $current }) => ($done ? '#ffc857' : $current ? '#fff6ea' : '#2c4a5e')};
+  background: ${({ $done, $current }) => ($done ? 'var(--accent)' : $current ? 'var(--text)' : 'var(--step)')};
 
   &:last-child {
     margin-right: 0;
@@ -70,7 +70,7 @@ export const QuestionArea = styled.section`
 
 export const Counter = styled.p`
   font-size: 1.6rem;
-  color: #a9c6d6;
+  color: var(--muted);
 `;
 
 export const QuestionText = styled.h2`
@@ -96,11 +96,11 @@ export const Options = styled.div`
 
 const optionColors = {
   idle: css`
-    background: #1d3d52;
+    background: var(--option);
   `,
   dimmed: css`
-    background: #142c3c;
-    color: #8aa5b5;
+    background: var(--option-dimmed);
+    color: var(--option-dimmed-text);
   `,
   correct: css`
     background: #14803c;
@@ -114,6 +114,7 @@ export const OptionButton = styled.button<{ $status: OptionStatus }>`
   display: flex;
   align-items: center;
   min-height: 7rem;
+  color: #fff6ea;
   padding: 1rem 2rem;
   border: 0;
   border-radius: 1rem;
@@ -138,6 +139,8 @@ export const Letter = styled.span`
 export const Footer = styled.footer`
   min-height: 6.5rem;
   margin-top: 1.6rem;
+  /* Espaço do botão flutuante de tema. */
+  padding-right: 6.8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -148,8 +151,8 @@ export const PrimaryButton = styled.button`
   padding: 1.2rem 3rem;
   border: 0;
   border-radius: 1rem;
-  background: #ffc857;
-  color: #0d1f2d;
+  background: var(--button);
+  color: var(--button-text);
   font-size: 2rem;
   font-weight: bold;
   ${focusRing}
@@ -168,7 +171,7 @@ export const Victory = styled.section`
     margin: 1rem 0;
     font-size: 8rem;
     line-height: 1.1;
-    color: #ffc857;
+    color: var(--accent);
   }
 
   ${PrimaryButton} {
